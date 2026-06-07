@@ -1,0 +1,277 @@
+$primary-color: #1db954;
+$text-white: #ffffff;
+$glass-bg: rgba(255, 255, 255, 0.1);
+
+.home-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  color: $text-white;
+  // Fallback background image agar video na chale
+
+  background-size: cover;
+  background-position: center;
+
+  .bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: 100%;
+    height: 100%;
+    // z-index: -2;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    mix-blend-mode: overlay;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.3),
+      rgba(0, 0, 0, 0.9)
+    );
+    z-index: -1;
+  }
+
+  // Navbar
+  .navbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: $primary-color;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+
+      .btn {
+        padding: 10px 25px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+
+        &.btn-login {
+          // Fixed class naming
+          background: transparent;
+          color: white;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          &:hover {
+            background: rgba(255, 255, 255, 0.1);
+          }
+        }
+
+        &.btn-signup {
+          // Fixed class naming
+          background: $primary-color;
+          color: white;
+          &:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+          }
+        }
+      }
+    }
+  }
+
+  // Hero Section
+  .hero-section {
+    position: relative;
+    z-index: 5;
+    padding: 100px 50px;
+    max-width: 800px;
+
+    .badge {
+      background: $primary-color;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 4.5rem;
+      margin: 25px 0;
+      line-height: 1;
+      font-weight: 900;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+
+      .btn-primary {
+        background: white;
+        color: black;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        &:hover {
+          background: white;
+          color: black;
+        }
+      }
+    }
+  }
+
+  // Bottom Player
+  .bottom-player-bar {
+    z-index: 100;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+
+    .song-details {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 30%;
+      img {
+        width: 60px;
+        height: 60px;
+        border-radius: 6px;
+        object-fit: cover;
+      }
+      .text {
+        strong {
+          display: block;
+          font-size: 1rem;
+          margin-bottom: 4px;
+        }
+        span {
+          font-size: 0.8rem;
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .player-controls-center {
+      flex: 1;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+
+      .playback-btns {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        font-size: 1.4rem;
+        button {
+          background: none;
+          border: none;
+          color: white;
+          cursor: pointer;
+          opacity: 0.8;
+          transition: 0.2s;
+          &:hover {
+            opacity: 1;
+            transform: scale(1.1);
+          }
+        }
+        .play-pause {
+          background: white;
+          color: black;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1rem;
+        }
+      }
+
+      .progress-bar-container {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.75rem;
+        font-family: monospace;
+        opacity: 0.7;
+        .bar {
+          flex: 1;
+          height: 4px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 10px;
+          position: relative;
+          cursor: pointer;
+          .fill {
+            width: 45%;
+            height: 100%;
+            background: $primary-color;
+            border-radius: 10px;
+          }
+        }
+      }
+    }
+
+    .volume-controls {
+      width: 30%;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      opacity: 0.7;
+    }
+  }
+}

@@ -1,0 +1,151 @@
+$primary-green: #1db954;
+$bg-dark: #121212;
+$glass-white: rgba(255, 255, 255, 0.05);
+$blur-val: 20px;
+
+main {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  // Agar Home page wala video use kar rahe ho toh background transparent rakhna
+  // background: radial-gradient(circle at center, #1e1e1e 0%, #000000 100%);
+  color: white;
+  font-family: "Inter", sans-serif;
+
+  .formContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    animation: fadeIn 0.8s ease-out;
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+
+      &::after {
+        content: ".";
+        color: $primary-green;
+      }
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      min-width: 380px;
+      padding: 2.5rem;
+
+      // Premium Glassmorphism
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur($blur-val);
+      -webkit-backdrop-filter: blur($blur-val);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+      @media (max-width: 400px) {
+        min-width: 90%;
+        padding: 1.5rem;
+      }
+
+      // Isko FormData component ke andar ke elements ke liye target kiya hai
+      div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #b3b3b3;
+        margin-left: 2px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      input {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.8rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+
+        &:focus {
+          outline: none;
+          border-color: $primary-green;
+          background: rgba(255, 255, 255, 0.1);
+          box-shadow: 0 0 0 4px rgba(29, 185, 84, 0.1);
+        }
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.3);
+          font-size: 0.9rem;
+        }
+      }
+
+      .primary-btn {
+        margin-top: 1rem;
+        padding: 1rem;
+        border: none;
+        border-radius: 50px;
+        background: $primary-green;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+          transform: scale(1.02);
+          filter: brightness(1.1);
+          box-shadow: 0 10px 20px rgba(29, 185, 84, 0.3);
+        }
+
+        &:active {
+          transform: scale(0.98);
+        }
+      }
+
+      p {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #b3b3b3;
+        margin-top: 0.5rem;
+
+        a {
+          color: white;
+          text-decoration: none;
+          font-weight: 700;
+          margin-left: 5px;
+          border-bottom: 2px solid transparent;
+          transition: border-color 0.3s;
+
+          &:hover {
+            color: $primary-green;
+            border-color: $primary-green;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Subtle Entry Animation
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

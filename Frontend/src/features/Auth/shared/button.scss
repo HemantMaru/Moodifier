@@ -1,0 +1,16 @@
+.primary-btn {
+  // background: linear-gradient(to right, rgb(255, 0, 0), rgb(255, 200, 0));
+  background: rgb(196, 194, 194);
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  border: none;
+  transition: all ease 0.4s;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+
+  &:active {
+    scale: 0.96;
+  }
+}

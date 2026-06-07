@@ -1,0 +1,190 @@
+$player-bg: #1a1c22;
+$accent-blue: #2d74ff;
+$text-dim: #9499a3;
+$shadow-dark: rgba(0, 0, 0, 0.4);
+
+.player-wrapper {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+.player-container {
+  background: $player-bg;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 20px;
+  display: flex;
+  padding: 20px;
+  gap: 25px;
+  box-shadow: 0 20px 40px $shadow-dark;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .album-art {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .player-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+
+    .song-info {
+      h2 {
+        font-size: 1.5rem;
+        margin: 0;
+        font-weight: 600;
+      }
+      .mood-tag {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: $text-dim;
+        margin-top: 5px;
+      }
+    }
+
+    .progress-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      .time {
+        font-size: 0.75rem;
+        color: $text-dim;
+        font-family: monospace;
+      }
+
+      .progress-bar {
+        flex: 1;
+        height: 6px;
+        background: #333;
+        border-radius: 10px;
+        position: relative;
+        .progress-fill {
+          width: 35%;
+          height: 100%;
+          background: $accent-blue;
+          border-radius: 10px;
+        }
+        .progress-thumb {
+          position: absolute;
+          top: 50%;
+          left: 35%;
+          transform: translate(-50%, -50%);
+          width: 14px;
+          height: 14px;
+          background: white;
+          border-radius: 50%;
+        }
+      }
+    }
+
+    .controls-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+
+      @media (max-width: 600px) {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .playback-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        button {
+          background: none;
+          border: none;
+          color: white;
+          cursor: pointer;
+          font-size: 1.2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: 0.2s;
+          &:hover {
+            opacity: 0.7;
+          }
+        }
+
+        .skip-btn {
+          background: rgba(255, 255, 255, 0.05);
+          font-size: 0.8rem;
+          padding: 6px 12px;
+          border-radius: 20px;
+        }
+
+        .play-pause-btn {
+          background: rgba(255, 255, 255, 0.1);
+          width: 50px;
+          height: 50px;
+          border-radius: 12px;
+          font-size: 1.5rem;
+          box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+        }
+      }
+
+      .volume-speed-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        .speed {
+          font-size: 0.85rem;
+          color: $text-dim;
+          font-weight: bold;
+        }
+        .volume-bar {
+          width: 80px;
+          height: 4px;
+          background: #333;
+          border-radius: 10px;
+          position: relative;
+          .vol-fill {
+            width: 60%;
+            height: 100%;
+            background: $accent-blue;
+            border-radius: 10px;
+          }
+          .vol-thumb {
+            position: absolute;
+            top: 50%;
+            left: 60%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+          }
+        }
+      }
+    }
+  }
+}
